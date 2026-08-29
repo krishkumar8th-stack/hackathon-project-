@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Field & Fork connects buyers with fresh crops directly from local farms.">
+    <title>Field & Fork | Fresh from the field</title>
+    <script>let entryProfile = null; try { entryProfile = JSON.parse(localStorage.getItem('fieldForkUserProfile') || 'null'); } catch { localStorage.removeItem('fieldForkUserProfile'); } document.documentElement.classList.add(entryProfile && entryProfile.role === 'farmer' ? 'farmer-mode' : 'buyer-mode');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="Field and Fork home"><span class="brand-mark">S</span> field<span>&</span>fork</a>
+        <nav aria-label="Main navigation">
+            <a href="#market">Browse crops</a>
+            <a href="#how-it-works">How it works</a>
+            <a class="farmer-only" href="farmer-registration.html">For farmers</a>
+        </nav>
+        <button class="cart-button" id="basket-link" type="button" aria-label="Open shopping basket"><span>Basket</span><b id="cart-count">0</b></button>
+    </header>
+    <div class="welcome-message" id="welcome-message" role="status" hidden></div>
+    <div class="order-proof buyer-only" role="status"><span class="live-dot"></span><strong id="orders-today">38</strong> customers ne aaj <strong id="items-today">96</strong> fresh items mangaye <span class="order-proof-location"> India-wide demo activity</span></div>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> Direct from the source</p>
+                <h1>Good food<br><em>starts here.</em></h1>
+                <p class="hero-text">Meet the farmers behind your food. Shop harvest-fresh crops, fairly priced and delivered directly to your door.</p>
+                <a class="primary-button" href="#market">Shop this week"s harvest <span> </span></a>
+                <div class="trust-row"><div class="avatars"><span>AM</span><span>JP</span><span>RS</span></div><p><strong>2,400+ happy buyers</strong><br>supporting 180 local farms</p></div>
+            </div>
+            <div class="hero-scene" aria-label="A 3D illustrated farm crate filled with fresh produce">
+                <div class="sun-disc"></div><div class="field-line field-one"></div><div class="field-line field-two"></div>
+                <div class="crate-shadow"></div>
+                <div class="scene-label">3D FARM CRATE <span>" LIVE HARVEST</span></div>
+                <div class="crate-rotator"><div class="crate">
+                    <div class="crate-top"><span>FRESH<br>HARVEST</span><small>EST. 2018</small></div>
+                    <div class="crate-front"><span>FIELD<br>&FORK</span></div><div class="crate-side"></div>
+                    <div class="produce tomato"></div><div class="produce pumpkin"></div><div class="produce cabbage">S</div><div class="produce eggplant">x </div><div class="produce chili">xR</div>
+                    <div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="crate-slat slat-one"></div><div class="crate-slat slat-two"></div>
+                </div></div>
+                <div class="floating-note note-one">Harvested<br><strong>this morning</strong></div>
+                <div class="floating-note note-two">  <strong>08 mi</strong><br>from your table</div>
+            </div>
+        </section>
+        <section class="field-notes" aria-label="Live farm updates"><span class="live-dot"></span><strong>FIELD NOTES</strong><p id="field-note">Anita"s tomatoes were picked at 5:42 AM  08 mi from your table</p><span class="note-time">LIVE</span></section>
+        <section class="pickup-banner" aria-live="polite"><span class="pickup-label">Thodi fresh baat</span><p id="pickup-line">Aap tomato ho kya? Aap har meal ko tasty bana dete ho.</p><span class="pickup-mark">S</span></section>
+        <section class="offer-strip buyer-only"><div class="offer-spark">S</div><div><strong>Fresh welcome offer</strong><p>First order par <b>8% OFF</b> + card payment par extra <b>3% OFF</b></p></div><a href="basket.html">Basket mein dekhein <span> </span></a></section>
+        <section class="proof-section" id="farm-proof">
+            <div class="proof-intro"><p class="eyebrow"><span></span> See the difference</p><h2>From soil<br>to supper.</h2><p>Every box has a story. Follow the real journey of your food, from the farmer"s field to your kitchen.</p><div class="trace-card"><span>YOUR BATCH ID</span><strong>FF  NSK  0542</strong><small>Traceable to Sunrise Fields, Nashik</small></div></div>
+            <div class="process-panel"><div class="process-screen"><div class="screen-sun"></div><div class="screen-field"></div><div class="screen-crate">x&</div><div class="screen-caption"><span id="process-step">01 / HARVEST</span><strong id="process-copy">Picked by hand at sunrise</strong></div><button class="play-button" id="process-play" type="button" aria-label="Play farm processing walkthrough"></button><span class="video-label">FARM WALKTHROUGH  01:24</span></div><div class="process-timeline"><span class="timeline-active" id="timeline-active"></span><span>Harvest</span><span>Wash</span><span>Sort</span><span>Pack</span></div><p class="real-video-note">This preview shows our four-step process. Add your own farm footage here to give buyers an even closer look.</p></div>
+        </section>
+
+        <section class="market-section" id="market">
+            <div class="section-heading"><div><p class="eyebrow"><span></span> Today"s market</p><h2>Picked at its peak</h2><p class="price-note">Direct farm rate  middleman markup nahi</p></div><a class="text-link" href="#market">View all crops <span> </span></a></div>
+            <div class="filter-row"><button class="filter active" type="button" data-filter="all">All crops</button><button class="filter" type="button" data-filter="vegetables">Vegetables</button><button class="filter" type="button" data-filter="fruits">Fruits</button><button class="filter" type="button" data-filter="grains">Grains & pulses</button><button class="filter" type="button" data-filter="herbs">Herbs</button><button class="filter" type="button" data-filter="roots">Roots</button><span class="season-note"> In season now</span></div>
+            <div class="vegetable-pickup"><span>x"</span><p><strong>Sabzi fresh hai, dil bhi fresh hoga.</strong><br>Apni favourite fresh vegetables ke saath aaj ka dinner special banao.</p><a href="#market">Fresh sabzi dekhein <span> </span></a></div>
+            <div class="product-grid">
+                <article class="product-card" data-category="vegetables"><div class="product-image image-tomatoes"><span class="badge">In season</span><span class="product-emoji">x&</span></div><div class="product-info"><p class="farm-name">Sunrise Fields  Nashik</p><h3>Vine tomatoes</h3><div class="product-meta"><strong>65 <small>/ kg</small></strong><button class="add-button" type="button" data-product="tomatoes">+ Add</button></div></div></article>
+                <article class="product-card" data-category="fruits"><div class="product-image image-mango"><span class="badge">In season</span><span class="product-emoji">x</span></div><div class="product-info"><p class="farm-name">Mango Grove  Ratnagiri</p><h3>Alphonso mangoes</h3><div class="product-meta"><strong>250 <small>/ dozen</small></strong><button class="add-button" type="button" data-product="mangoes">+ Add</button></div></div></article>
+                <article class="product-card" data-category="grains"><div class="product-image image-lentils"><span class="badge grain-badge">Small batch</span><span class="product-emoji">xR</span></div><div class="product-info"><p class="farm-name">Green Valley  Pune</p><h3>Organic lentils</h3><div class="product-meta"><strong>110 <small>/ kg</small></strong><button class="add-button" type="button" data-product="lentils">+ Add</button></div></div></article>
+                <article class="product-card" data-category="vegetables"><div class="product-image image-greens"><span class="badge">In season</span><span class="product-emoji">x</span></div><div class="product-info"><p class="farm-name">Leaf & Soil  Kolhapur</p><h3>Garden spinach</h3><div class="product-meta"><strong>30 <small>/ bunch</small></strong><button class="add-button" type="button" data-product="spinach">+ Add</button></div></div></article>
+                <article class="product-card" data-category="vegetables"><div class="product-image image-peppers"><span class="product-emoji">x</span></div><div class="product-info"><p class="farm-name">Meadow Fresh  Satara</p><h3>Green bell peppers</h3><div class="product-meta"><strong>65 <small>/ kg</small></strong><button class="add-button" type="button" data-product="peppers">+ Add</button></div></div></article>
+                <article class="product-card" data-category="fruits"><div class="product-image image-bananas"><span class="badge">In season</span><span class="product-emoji">xR</span></div><div class="product-info"><p class="farm-name">Riverbank Orchards  Jalgaon</p><h3>Robusta bananas</h3><div class="product-meta"><strong>45 <small>/ dozen</small></strong><button class="add-button" type="button" data-product="bananas">+ Add</button></div></div></article>
+                <article class="product-card" data-category="grains"><div class="product-image image-wheat"><span class="product-emoji">xR</span></div><div class="product-info"><p class="farm-name">Golden Acre  Amravati</p><h3>Native corn</h3><div class="product-meta"><strong>55 <small>/ kg</small></strong><button class="add-button" type="button" data-product="corn">+ Add</button></div></div></article>
+                <article class="product-card" data-category="herbs"><div class="product-image image-herbs"><span class="badge grain-badge">Small batch</span><span class="product-emoji">xR</span></div><div class="product-info"><p class="farm-name">Mitti Farms  Bengaluru</p><h3>Fresh coriander</h3><div class="product-meta"><strong>15 <small>/ bunch</small></strong><button class="add-button" type="button" data-product="coriander">+ Add</button></div></div></article>
+                <article class="product-card" data-category="herbs"><div class="product-image image-mint"><span class="product-emoji">xR</span></div><div class="product-info"><p class="farm-name">Little Leaf  Mysuru</p><h3>Fragrant mint</h3><div class="product-meta"><strong>20 <small>/ bunch</small></strong><button class="add-button" type="button" data-product="mint">+ Add</button></div></div></article>
+                <article class="product-card" data-category="roots"><div class="product-image image-roots"><span class="badge">In season</span><span class="product-emoji">x"</span></div><div class="product-info"><p class="farm-name">Red Earth  Ooty</p><h3>Sweet carrots</h3><div class="product-meta"><strong>50 <small>/ kg</small></strong><button class="add-button" type="button" data-product="carrots">+ Add</button></div></div></article>
+                <article class="product-card" data-category="roots"><div class="product-image image-potatoes"><span class="product-emoji">x</span></div><div class="product-info"><p class="farm-name">Hilltop Growers  Shimla</p><h3>Baby potatoes</h3><div class="product-meta"><strong>40 <small>/ kg</small></strong><button class="add-button" type="button" data-product="potatoes">+ Add</button></div></div></article>
+                <article class="product-card" data-category="fruits"><div class="product-image image-papaya"><span class="product-emoji">x0</span></div><div class="product-info"><p class="farm-name">Tropical Sun  Coimbatore</p><h3>Sweet papaya</h3><div class="product-meta"><strong>60 <small>/ piece</small></strong><button class="add-button" type="button" data-product="papaya">+ Add</button></div></div></article>
+            </div>
+        </section>
+        <section class="reviews-section" id="reviews">
+            <div class="reviews-heading"><div><p class="eyebrow"><span></span> Buyer reviews</p><h2>What buyers<br>say.</h2></div><div class="review-score"><strong>4.8</strong><span>&&&&&</span><small>Based on 126 completed orders</small></div></div>
+            <div class="review-grid">
+                <article class="review-card"><div class="review-stars">&&&&&</div><p>STomatoes fresh the aur delivery time par aa gayi. Farmer ka naam dekhna achha laga.</p><div class="reviewer"><span class="review-avatar">PS</span><div><strong>Priya Sharma</strong><small>Delhi  Verified buyer</small></div><b>x&</b></div></article>
+                <article class="review-card"><div class="review-stars">&&&& </div><p>SMangoes ka taste achha tha. Packing clean thi, bas delivery thodi late hui.</p><div class="reviewer"><span class="review-avatar">AV</span><div><strong>Arjun Verma</strong><small>Mumbai  Verified buyer</small></div><b>x</b></div></article>
+                <article class="review-card"><div class="review-stars">&&&&&</div><p>SBatch details mil gayi thi, isliye pata tha produce kahan se aaya. Dobara order karungi.</p><div class="reviewer"><span class="review-avatar">NK</span><div><strong>Neha Kapoor</strong><small>Pune  Verified buyer</small></div><b>x</b></div></article>
+            </div>
+            <p class="review-disclaimer">Sample buyer stories shown for preview. Live reviews will be collected only from completed orders.</p>
+        </section>
+
+        <section class="farmer-section farmer-only" id="farmers">
+            <div class="section-heading"><div><p class="eyebrow"><span></span> Our growing network</p><h2>Know your<br>farmer.</h2></div><p class="registry-count"><strong>180</strong><br>farmers registered</p></div>
+            <div class="farmer-layout">
+                <div class="farmer-list" id="farmer-list">
+                    <article class="farmer-card"><div class="farmer-avatar avatar-sunrise">AM</div><div><h3>Anita More</h3><p>Sunrise Fields  Nashik</p><span>x& Tomatoes  x Greens</span></div><b class="verified">S Verified</b></article>
+                    <article class="farmer-card"><div class="farmer-avatar avatar-grove">RK</div><div><h3>Ramesh Koli</h3><p>Mango Grove  Ratnagiri</p><span>x Mangoes  xR Bananas</span></div><b class="verified">S Verified</b></article>
+                    <article class="farmer-card"><div class="farmer-avatar avatar-valley">SN</div><div><h3>Sunita Naik</h3><p>Green Valley  Pune</p><span>xR Lentils  xR Corn</span></div><b class="verified">S Verified</b></article>
+                </div>
+                <form class="register-form" id="farmer-form">
+                    <p class="form-kicker">Join the network</p><h3>Register your farm</h3><p class="form-copy">Share your details and start selling directly to local buyers.</p>
+                    <label>Full name<input name="name" type="text" placeholder="e.g. Meera Patel" required></label>
+                    <label>Farm name<input name="farm" type="text" placeholder="e.g. Green Acres" required></label>
+                    <div class="form-row"><label>Location<input name="location" type="text" placeholder="City, state" required></label><label>Main crop<input name="crop" type="text" placeholder="e.g. Rice" required></label></div>
+                    <button class="primary-button" type="submit">Submit registration <span> </span></button><p class="form-status" id="form-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+        <section class="farmer-catalog farmer-only" id="my-catalog"><div class="section-heading"><div><p class="eyebrow"><span></span> Farmer dashboard</p><h2>My crop catalog</h2></div><p class="catalog-note">Crops choose karke<br>buyers ko dikhayein</p></div><div class="catalog-grid"><article class="catalog-item"><span>x&</span><div><strong>Tomatoes</strong><small>65 / kg  120 kg ready</small></div><button type="button" class="catalog-toggle listed">Listed S</button></article><article class="catalog-item"><span>x</span><div><strong>Potatoes</strong><small>40 / kg  80 kg ready</small></div><button type="button" class="catalog-toggle listed">Listed S</button></article><article class="catalog-item"><span>xR</span><div><strong>Wheat</strong><small>55 / kg  250 kg ready</small></div><button type="button" class="catalog-toggle">List crop +</button></article><article class="catalog-item"><span>x</span><div><strong>Mangoes</strong><small>250 / dozen  40 dozen ready</small></div><button type="button" class="catalog-toggle">List crop +</button></article><article class="catalog-item"><span>x</span><div><strong>Spinach</strong><small>30 / bunch  35 bunches ready</small></div><button type="button" class="catalog-toggle listed">Listed S</button></article><article class="catalog-item"><span>x</span><div><strong>Lentils</strong><small>110 / kg  60 kg ready</small></div><button type="button" class="catalog-toggle">List crop +</button></article></div></section>
+        <section class="rewards-section farmer-only" id="farmer-rewards">
+            <div class="rewards-title"><p class="eyebrow"><span></span> Grow with us</p><h2>Sell more.<br>Earn more.</h2><p>Every milestone helps your farm get discovered and unlocks a little more support from us.</p><a class="primary-button" href="farmer-registration.html">Join the rewards program <span> </span></a></div>
+            <div class="rewards-list">
+                <article class="reward-card"><div class="reward-icon">01</div><div class="reward-copy"><h3>Verified farmer</h3><p>Complete your farm profile and quality check.</p><div class="reward-progress"><span style="width: 100%"></span></div><small>S Profile badge + buyer trust</small></div><strong class="reward-prize">Free</strong></article>
+                <article class="reward-card"><div class="reward-icon">02</div><div class="reward-copy"><h3>First 10 orders</h3><p>Build your first customer circle with fresh produce.</p><div class="reward-progress"><span style="width: 70%"></span></div><small>7 / 10 orders completed</small></div><strong class="reward-prize">200<br><small>bonus</small></strong></article>
+                <article class="reward-card"><div class="reward-icon">03</div><div class="reward-copy"><h3>Trusted harvest</h3><p>Keep quality high and earn 5 repeat buyer reviews.</p><div class="reward-progress"><span style="width: 45%"></span></div><small>2 / 5 reviews received</small></div><strong class="reward-prize">400<br><small>bonus</small></strong></article>
+                <article class="reward-card"><div class="reward-icon">04</div><div class="reward-copy"><h3>Earth keeper</h3><p>Use reusable crates for 25 deliveries.</p><div class="reward-progress"><span style="width: 30%"></span></div><small>7 / 25 deliveries completed</small></div><strong class="reward-prize">250<br><small>bonus</small></strong></article>
+            </div>
+        </section>
+
+        <section class="how-section" id="how-it-works"><div><p class="eyebrow"><span></span> A better way to buy</p><h2>From their hands<br>to yours.</h2></div><div class="steps"><div><b>01</b><h3>Choose your crop</h3><p>Browse what"s fresh and see exactly which farm grew it.</p></div><div><b>02</b><h3>Meet your farmer</h3><p>Your order goes straight to the people who planted it.</p></div><div><b>03</b><h3>Enjoy the harvest</h3><p>We deliver local, traceable food while it is still at its best.</p></div></div></section>
+    </main>
+    <footer><p> 2026 field&fork</p><p>Better food. Fairer farms.</p><a href="#top">Back to top  </a></footer>
+    <script src="js/main.js"></script>
+    <script>
+        let savedProfile = null;
+        try { savedProfile = JSON.parse(localStorage.getItem('fieldForkUserProfile') || 'null'); } catch { localStorage.removeItem('fieldForkUserProfile'); }
+        const welcomeMessage = document.querySelector('#welcome-message');
+        if (savedProfile && new URLSearchParams(window.location.search).get('registered') === '1') {
+            welcomeMessage.textContent = `Welcome, ${savedProfile.name}! Aapka ${savedProfile.role} profile register ho gaya hai.`;
+            welcomeMessage.hidden = false;
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        document.querySelectorAll('.catalog-toggle').forEach((button) => button.addEventListener('click', () => {
+            const listed = button.classList.toggle('listed');
+            button.textContent = listed ? 'Listed S' : 'List crop +';
+        }));
+        const count = document.querySelector('#cart-count');
+        const itemPickupLines = {
+            tomatoes: 'Tumhari smile ki tarah, ye tomatoes bhi fresh aur bright hain.',
+            mangoes: 'Sweet mangoes, sweet moments... dono tumhare saath perfect lagte hain.',
+            lentils: 'Healthy choice bhi, dil ke liye wholesome choice bhi.',
+            spinach: 'Tumhari freshness ke saamne spinach bhi thoda shy ho jaye.',
+            peppers: 'Thoda colour, thoda crunch, aur dinner mein full romance.',
+            bananas: 'Life ko thoda sweet banane ke liye ye bananas perfect hain.',
+            corn: 'Tum aur ye fresh corn, dono naturally sweet ho.',
+            coriander: 'Thodi si coriander, aur har dish mein pyaar ka flavour.',
+            mint: 'Mint ki freshness jaisi, tumhari presence bhi mood fresh kar deti hai.',
+            carrots: 'Sweet carrots choose karo, kyunki sweet choices tum par suit karti hain.',
+            potatoes: 'Simple potatoes, lekin tumhare saath har recipe special.',
+            papaya: 'Fresh papaya lo, aur apne din ko sunshine jaisa bana do.'
+        };
+        document.querySelectorAll('.add-button').forEach((button) => {
+            const title = button.closest('.product-card').querySelector('h3');
+            title.insertAdjacentHTML('afterend', `<p class="product-pickup">${itemPickupLines[button.dataset.product]}</p>`);
+        });
+        let basketItems = {};
+        try { basketItems = JSON.parse(localStorage.getItem('fieldForkBasket') || '{}'); } catch { localStorage.removeItem('fieldForkBasket'); }
+        const updateBasketCount = () => { count.textContent = Object.values(basketItems).reduce((total, quantity) => total + quantity, 0); };
+        updateBasketCount();
+        document.querySelector('#basket-link').addEventListener('click', () => { window.location.href = 'basket.html'; });
+        document.querySelectorAll('.add-button').forEach((button) => button.addEventListener('click', () => {
+            const product = button.dataset.product;
+            basketItems[product] = (basketItems[product] || 0) + 1;
+            localStorage.setItem('fieldForkBasket', JSON.stringify(basketItems));
+            updateBasketCount();
+            button.textContent = 'Added S';
+            button.classList.add('added');
+            setTimeout(() => { button.textContent = '+ Add'; button.classList.remove('added'); }, 1400);
+        }));
+        document.querySelectorAll('.filter').forEach((filter) => filter.addEventListener('click', () => {
+            document.querySelector('.filter.active').classList.remove('active');
+            filter.classList.add('active');
+            document.querySelectorAll('.product-card').forEach((card) => {
+                card.hidden = filter.dataset.filter !== 'all' && card.dataset.category !== filter.dataset.filter;
+            });
+        }));
+        const fieldNotes = [
+            'Anita"s tomatoes were picked at 5:42 AM  08 mi from your table',
+            'Ramesh"s mangoes are resting in the shade  ready for dispatch',
+            'Sunita"s lentils are packed in reusable paper sacks  zero plastic',
+            'Rain expected in Pune tonight  today"s harvest is already on the road'
+        ];
+        let currentNote = 0;
+        setInterval(() => {
+            currentNote = (currentNote + 1) % fieldNotes.length;
+            document.querySelector('#field-note').textContent = fieldNotes[currentNote];
+        }, 4200);
+        const pickupLines = [
+            'Aap tomato ho kya? Aap har meal ko tasty bana dete ho.',
+            'Aap farm se fresh aaye ho kya? Kyunki aap ekdum perfect choice lag rahe ho.',
+            'Aap harvest ho kya? Aapne hamari basket ko bright kar diya.',
+            'Fast food chhodo, aaj kuch fresh aur delicious grow karte hain.',
+            'Locally grown cheezein pasand hain? Dinner ke liye kuch fresh pick karo.'
+        ];
+        let currentLine = 0;
+        setInterval(() => {
+            currentLine = (currentLine + 1) % pickupLines.length;
+            document.querySelector('#pickup-line').textContent = pickupLines[currentLine];
+        }, 3600);
+        let ordersToday = 38;
+        let itemsToday = 96;
+        setInterval(() => {
+            ordersToday += 1;
+            itemsToday += 2;
+            document.querySelector('#orders-today').textContent = ordersToday;
+            document.querySelector('#items-today').textContent = itemsToday;
+        }, 18000);
+        const processSteps = [
+            ['01 / HARVEST', 'Picked by hand at sunrise'],
+            ['02 / WASH', 'Rinsed with clean, filtered water'],
+            ['03 / SORT', 'Checked for freshness, one by one'],
+            ['04 / PACK', 'Packed carefully in reusable crates']
+        ];
+        let processIndex = 0;
+        const showProcessStep = () => {
+            document.querySelector('#process-step').textContent = processSteps[processIndex][0];
+            document.querySelector('#process-copy').textContent = processSteps[processIndex][1];
+            document.querySelector('#timeline-active').style.width = `${(processIndex + 1) * 25}%`;
+        };
+        setInterval(() => { processIndex = (processIndex + 1) % processSteps.length; showProcessStep(); }, 3000);
+        document.querySelector('#process-play').addEventListener('click', () => { processIndex = (processIndex + 1) % processSteps.length; showProcessStep(); });
+        const escapeHtml = (value) => value.replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+        document.querySelector('#farmer-form')?.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const form = new FormData(event.target);
+            const name = escapeHtml(form.get('name'));
+            const farm = escapeHtml(form.get('farm'));
+            const location = escapeHtml(form.get('location'));
+            const crop = escapeHtml(form.get('crop'));
+            const initials = name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+            document.querySelector('#farmer-list').insertAdjacentHTML('afterbegin', `<article class="farmer-card new-farmer"><div class="farmer-avatar avatar-new">${initials}</div><div><h3>${name}</h3><p>${farm}  ${location}</p><span>xR ${crop}</span></div><b class="verified">S Submitted</b></article>`);
+            document.querySelector('#form-status').textContent = 'Registration received. We will review your farm details.';
+            event.target.reset();
+        });
+    </script>
+</body>
+</html>

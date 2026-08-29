@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer registration | Field & Fork</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="registration-page">
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Field and Fork home"><span class="brand-mark">S</span> field<span>&</span>fork</a>
+        <a class="back-link" href="index.html">  Back to marketplace</a>
+    </header>
+    <main class="registration-main">
+        <section class="registration-hero"><p class="eyebrow"><span></span> Farmer community</p><h1>Aapki mehnat,<br><em>seedha market.</em></h1><p>Apni farm details share kijiye. Buyers ko aapka crop, location aur preferred language clearly dikhegi.</p><div class="registration-points"><span>S Direct buyer connection</span><span>S Fair pricing</span><span>S Local language support</span></div></section>
+        <section class="registration-card">
+            <div class="form-kicker">Smart farm helper</div>
+            <h2>Farm register karein</h2>
+            <p class="form-copy">Aapko bas ek-ek sawal poocha jayega. Hum aapka form khud bhar denge.</p>
+
+            <div class="ai-assistant" id="ai-assistant" aria-live="polite">
+                <div class="assistant-header">
+                    <div class="assistant-avatar">AI</div>
+                    <div>
+                        <strong>Farm Helper</strong>
+                        <small id="assistant-language-label">Hindi</small>
+                    </div>
+                    <select id="assistant-language" class="assistant-select" aria-label="Pick a language">
+                        <option value="Hindi">Hindi</option>
+                        <option value="English">English</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Gujarati">Gujarati</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Bengali">Bengali</option>
+                    </select>
+                </div>
+                <div class="assistant-chat" id="assistant-chat">
+                    <div class="assistant-bubble">Namaste! Main aapko step-by-step registration mein madad karungi. Sabse pehle aap kis language mein baat karna chahte hain?</div>
+                </div>
+                <div class="assistant-input-row">
+                    <input id="assistant-answer" type="text" placeholder="Apna jawab likhiye..." autocomplete="off">
+                    <button type="button" class="voice-button" id="assistant-voice" aria-label="Bolkar jawab dein" title="Bolkar jawab dein">Mic</button>
+                    <button type="button" class="primary-button assistant-button" id="assistant-next">Next</button>
+                </div>
+                <div class="assistant-options" id="assistant-options"></div>
+                <p class="assistant-voice-status" id="assistant-voice-status" role="status">Mic dabakar bolna shuru karein.</p>
+            </div>
+
+            <form id="registration-form">
+                <label>Farmer ka naam<input name="name" type="text" placeholder="Jaise: Ramesh Kumar" required></label>
+                <label>Farm ka naam<input name="farm" type="text" placeholder="Jaise: Green Valley Farm" required></label>
+                <label>Gaon / city<input name="location" type="text" placeholder="Jaise: Pune, Maharashtra" required></label>
+                <fieldset class="crop-options"><legend>Aap kaunse crops ugate hain? <small>Multiple choose kar sakte hain</small></legend><div class="crop-grid"><label><input type="checkbox" name="crop" value="Tomatoes"> x& Tomatoes</label><label><input type="checkbox" name="crop" value="Potatoes"> x Potatoes</label><label><input type="checkbox" name="crop" value="Onions"> x& Onions</label><label><input type="checkbox" name="crop" value="Spinach"> x Spinach</label><label><input type="checkbox" name="crop" value="Carrots"> x" Carrots</label><label><input type="checkbox" name="crop" value="Capsicum"> x Capsicum</label><label><input type="checkbox" name="crop" value="Mangoes"> x Mangoes</label><label><input type="checkbox" name="crop" value="Bananas"> xR Bananas</label><label><input type="checkbox" name="crop" value="Papaya"> x0 Papaya</label><label><input type="checkbox" name="crop" value="Wheat"> xR Wheat</label><label><input type="checkbox" name="crop" value="Rice"> xR Rice</label><label><input type="checkbox" name="crop" value="Lentils"> x Lentils</label><label><input type="checkbox" name="crop" value="Coriander"> xR Coriander</label><label><input type="checkbox" name="crop" value="Mint"> xR Mint</label></div></fieldset>
+                <label>Aapki comfortable language
+                    <select name="language" required>
+                        <option value="">Language choose karein</option>
+                        <option>Assamese (&)</option><option>Bengali ()</option><option>Bodo (,!<9)</option><option>Dogri (!90l)</option><option>Gujarati (S)</option><option>Hindi (9?(M&l)</option><option>Kannada (")</option><option>Kashmiri ("06A0)</option><option>Konkani ("9"#l)</option><option>Maithili (.%?2l)</option><option>Malayalam (.2/>3)</option><option>Manipuri (9)</option><option>Marathi (.0> l)</option><option>Nepali ((!*>2l)</option><option>Odia (!<? )</option><option>Punjabi (*pS>,l)</option><option>Sanskrit (88M"R$)</option><option>Santali (8$>2l)</option><option>Sindhi (8?(M'l)</option><option>Tamil ()</option><option>Telugu ($ 2AA)</option><option>Urdu ('1/)</option><option>English</option><option>Other / &(M/</option>
+                    </select>
+                </label>
+                <label class="check-label"><input name="consent" type="checkbox" required> Main agree karta/karti hoon ki meri farm details buyers ko dikhayi ja sakti hain.</label>
+                <button class="primary-button" type="submit">Register my farm <span> </span></button>
+                <p class="form-status" id="registration-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

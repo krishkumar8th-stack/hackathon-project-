@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer registration | Field & Fork</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="registration-page buyer-registration">
+    <header class="topbar"><a class="brand" href="index.html" aria-label="Field and Fork home"><span class="brand-mark">S</span> field<span>&</span>fork</a><a class="back-link" href="registration.html">  Change role</a></header>
+    <main class="registration-main"><section class="registration-hero"><p class="eyebrow"><span></span> Buyer community</p><h1>Fresh food,<br><em>seedha ghar.</em></h1><p>Local farmers se fresh crops order kijiye aur har item ka farm source dekhiye.</p><div class="registration-points"><span>S Farm-direct produce</span><span>S First order discount</span><span>S Simple home delivery</span></div></section><section class="registration-card"><div class="form-kicker">Create your profile</div><h2>Buyer register karein</h2><p class="form-copy">Basic details bhariye aur apna fresh shopping experience start kijiye.</p><form id="buyer-form"><label>Aapka naam<input name="name" type="text" placeholder="Jaise: Priya Sharma" required></label><label>Mobile number<input name="phone" type="tel" pattern="[0-9]{10}" placeholder="10 digit mobile number" required></label><label>Delivery address<input name="address" type="text" placeholder="House, street, city" required></label><label>Aapki comfortable language<select name="language" required><option value="">Language choose karein</option><option>Assamese (&)</option><option>Bengali ()</option><option>Bodo (,!<9)</option><option>Dogri (!90l)</option><option>Gujarati (S)</option><option>Hindi (9?(M&l)</option><option>Kannada (")</option><option>Kashmiri ("06A0)</option><option>Konkani ("9"#l)</option><option>Maithili (.%?2l)</option><option>Malayalam (.2/>3)</option><option>Manipuri (9)</option><option>Marathi (.0> l)</option><option>Nepali ((!*>2l)</option><option>Odia (!<? )</option><option>Punjabi (*pS>,l)</option><option>Sanskrit (88M"R$)</option><option>Santali (8$>2l)</option><option>Sindhi (8?(M'l)</option><option>Tamil ()</option><option>Telugu ($ 2AA)</option><option>Urdu ('1/)</option><option>English</option><option>Other / &(M/</option></select></label><button class="primary-button" type="submit">Start shopping <span> </span></button><p class="form-status" id="buyer-status" role="status"></p></form></section></main><script>document.querySelector('#buyer-form').addEventListener('submit', (event) => { event.preventDefault(); const details = Object.fromEntries(new FormData(event.target)); localStorage.setItem('fieldForkUserProfile', JSON.stringify({ role: 'buyer', name: details.name, phone: details.phone, address: details.address, language: details.language })); window.location.href = 'index.html?registered=1'; });</script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your basket | Field & Fork</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="basket-page">
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Field and Fork home"><span class="brand-mark">S</span> field<span>&</span>fork</a>
+        <a class="back-link" href="index.html#market">  Continue shopping</a>
+    </header>
+    <main class="basket-main">
+        <div class="basket-heading"><div><p class="eyebrow"><span></span> Your fresh picks</p><h1>Your basket</h1><p class="basket-greeting" id="basket-greeting">Aapki basket itni fresh hai ya aapne hamara din bana diya?</p></div><p class="basket-date">DELIVERY WINDOW<br><strong>Tomorrow  8 AM - 12 PM</strong></p></div>
+        <div class="basket-layout">
+            <section class="basket-items" aria-live="polite"><div id="basket-list"></div><div id="empty-basket" class="empty-basket" hidden><span>S</span><h2>Your basket is waiting</h2><p>Bring something fresh home from this week's harvest.</p><a class="primary-button" href="index.html#market">Browse crops <span> </span></a></div></section>
+            <aside class="order-summary"><p class="form-kicker">Order summary</p><h2>From local farms<br>to your door.</h2><div class="offer-note">S New here? <strong>8% off</strong> your first order</div><div class="summary-line"><span>Produce</span><strong id="subtotal">0</strong></div><div class="summary-line discount-line" id="welcome-row"><span>First order discount (8%)</span><strong id="welcome-discount">-0</strong></div><div class="summary-line discount-line" id="card-row"><span>Card payment discount (3%)</span><strong id="card-discount">-0</strong></div><div class="summary-line"><span>Local delivery</span><strong>40</strong></div><div class="payment-choice"><span>Payment method</span><label><input type="radio" name="payment" value="card" checked> Card <small>3% off</small></label><label><input type="radio" name="payment" value="cash"> Cash on delivery</label></div><div class="summary-total"><span>Total</span><strong id="total">40</strong></div><button id="checkout-button" class="primary-button checkout-button" type="button">Place order <span> </span></button><p id="checkout-status" class="form-status"></p><small class="delivery-note">S Fair prices for farmers<br>S Transparent discounts<br>S Reusable delivery crates</small></aside>
+        </div>
+    </main>
+    <script src="js/main.js"></script>
+    <script>
+        const products = {
+            tomatoes: { name: 'Vine tomatoes', farm: 'Sunrise Fields  Nashik', price: 65, unit: 'kg', emoji: 'x&', color: 'image-tomatoes' },
+            mangoes: { name: 'Alphonso mangoes', farm: 'Mango Grove  Ratnagiri', price: 250, unit: 'dozen', emoji: 'x', color: 'image-mango' },
+            lentils: { name: 'Organic lentils', farm: 'Green Valley  Pune', price: 110, unit: 'kg', emoji: 'xR', color: 'image-lentils' },
+            spinach: { name: 'Garden spinach', farm: 'Leaf & Soil  Kolhapur', price: 30, unit: 'bunch', emoji: 'x', color: 'image-greens' },
+            peppers: { name: 'Green bell peppers', farm: 'Meadow Fresh  Satara', price: 65, unit: 'kg', emoji: 'x', color: 'image-peppers' },
+            bananas: { name: 'Robusta bananas', farm: 'Riverbank Orchards  Jalgaon', price: 45, unit: 'dozen', emoji: 'xR', color: 'image-bananas' },
+            corn: { name: 'Native corn', farm: 'Golden Acre  Amravati', price: 55, unit: 'kg', emoji: 'xR', color: 'image-wheat' },
+            coriander: { name: 'Fresh coriander', farm: 'Mitti Farms  Bengaluru', price: 15, unit: 'bunch', emoji: 'xR', color: 'image-herbs' },
+            mint: { name: 'Fragrant mint', farm: 'Little Leaf  Mysuru', price: 20, unit: 'bunch', emoji: 'xR', color: 'image-mint' },
+            carrots: { name: 'Sweet carrots', farm: 'Red Earth  Ooty', price: 50, unit: 'kg', emoji: 'x"', color: 'image-roots' },
+            potatoes: { name: 'Baby potatoes', farm: 'Hilltop Growers  Shimla', price: 40, unit: 'kg', emoji: 'x', color: 'image-potatoes' },
+            papaya: { name: 'Sweet papaya', farm: 'Tropical Sun  Coimbatore', price: 60, unit: 'piece', emoji: 'x0', color: 'image-papaya' }
+        };
+        const list = document.querySelector('#basket-list');
+        const empty = document.querySelector('#empty-basket');
+        let basket = {};
+        try { basket = JSON.parse(localStorage.getItem('fieldForkBasket') || '{}'); } catch { localStorage.removeItem('fieldForkBasket'); }
+        const firstOrderUsed = localStorage.getItem('fieldForkFirstOrderUsed') === 'true';
+        const renderBasket = () => {
+            list.innerHTML = '';
+            let subtotal = 0;
+            Object.entries(basket).forEach(([id, quantity]) => {
+                const product = products[id];
+                if (!product || quantity < 1) return;
+                subtotal += product.price * quantity;
+                list.insertAdjacentHTML('beforeend', `<article class="basket-item"><div class="basket-thumb ${product.color}">${product.emoji}</div><div class="basket-product"><h3>${product.name}</h3><p>${product.farm}</p><small>${product.price} / ${product.unit}</small></div><div class="quantity"><button type="button" data-action="decrease" data-id="${id}" aria-label="Decrease quantity"></button><b>${quantity}</b><button type="button" data-action="increase" data-id="${id}" aria-label="Increase quantity">+</button></div><strong class="item-price">${product.price * quantity}</strong><button class="remove-item" type="button" data-action="remove" data-id="${id}" aria-label="Remove ${product.name}"></button></article>`);
+            });
+            const hasItems = subtotal > 0;
+            const cardSelected = document.querySelector('input[name="payment"]:checked').value === 'card';
+            const welcomeDiscount = firstOrderUsed ? 0 : Math.round(subtotal * 0.08);
+            const cardDiscount = cardSelected ? Math.round(subtotal * 0.03) : 0;
+            empty.hidden = hasItems;
+            document.querySelector('#subtotal').textContent = `${subtotal}`;
+            document.querySelector('#welcome-discount').textContent = `-${welcomeDiscount}`;
+            document.querySelector('#card-discount').textContent = `-${cardDiscount}`;
+            document.querySelector('#welcome-row').hidden = firstOrderUsed || !hasItems;
+            document.querySelector('#card-row').hidden = !cardSelected || !hasItems;
+            document.querySelector('#total').textContent = `${Math.max(0, subtotal - welcomeDiscount - cardDiscount + (hasItems ? 40 : 0))}`;
+            document.querySelector('#checkout-button').disabled = !hasItems;
+        };
+        document.querySelectorAll('input[name="payment"]').forEach((input) => input.addEventListener('change', renderBasket));
+        list.addEventListener('click', (event) => {
+            const control = event.target.closest('[data-action]');
+            if (!control) return;
+            const id = control.dataset.id;
+            if (control.dataset.action === 'remove' || (control.dataset.action === 'decrease' && basket[id] === 1)) delete basket[id];
+            else if (control.dataset.action === 'decrease') basket[id] -= 1;
+            else basket[id] += 1;
+            localStorage.setItem('fieldForkBasket', JSON.stringify(basket));
+            renderBasket();
+        });
+        const basketGreetings = ['Aapki basket itni fresh hai ya aapne hamara din bana diya?', 'Kya choice hai! Is harvest ko dekhkar farmers bhi smile kar rahe hain.', 'Fresh picks aa rahe hain, ab dinner bhi ekdum mast hoga.'];
+        document.querySelector('#basket-greeting').textContent = basketGreetings[Math.floor(Math.random() * basketGreetings.length)];
+        document.querySelector('#checkout-button').addEventListener('click', () => { document.querySelector('#checkout-status').innerHTML = 'Order book ho gaya! Farmer abhi aapka harvest prepare kar rahe hain.<br><strong>Fresh choice thi, ab hum aapki basket ke fan ho gaye.</strong>'; localStorage.setItem('fieldForkFirstOrderUsed', 'true'); localStorage.removeItem('fieldForkBasket'); renderBasket(); });
+        renderBasket();
+    </script>
+</body>
+</html>

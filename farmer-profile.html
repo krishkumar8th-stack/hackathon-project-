@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer dashboard | Field & Fork</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="farmer-dashboard">
+    <header class="topbar farmer-topbar">
+        <a class="brand" href="farmer-profile.html" aria-label="Field and Fork farmer dashboard"><span class="brand-mark">S</span> field<span>&</span>fork</a>
+        <nav aria-label="Farmer dashboard navigation">
+            <a href="#overview">Overview</a>
+            <a href="#catalog">My crops</a>
+            <a href="index.html">Buyer marketplace</a>
+        </nav>
+        <a class="dashboard-exit" href="farmer-registration.html">Edit farm</a>
+    </header>
+    <main class="dashboard-main" id="overview">
+        <section class="dashboard-welcome">
+            <div>
+                <p class="eyebrow"><span></span> Farmer dashboard</p>
+                <h1>Grow your farm,<br><em>your way.</em></h1>
+                <p class="dashboard-copy">Welcome back, <strong id="profile-name">Farmer</strong>. Manage your crop listings and follow your direct buyer activity from one place.</p>
+            </div>
+            <div class="dashboard-avatar" id="profile-avatar">F</div>
+        </section>
+        <section class="dashboard-farm-bar">
+            <div><span class="dashboard-label">Your farm</span><strong id="profile-farm">-</strong></div>
+            <div><span class="dashboard-label">Location</span><strong id="profile-location">-</strong></div>
+            <div><span class="dashboard-label">Language</span><strong id="profile-language">-</strong></div>
+            <span class="verified-badge">Verified profile</span>
+        </section>
+        <section class="dashboard-stats" aria-label="Farm performance summary">
+            <article><span class="stat-icon">Orders</span><strong>24</strong><small>orders this month</small></article>
+            <article><span class="stat-icon">Reach</span><strong>180</strong><small>buyer views</small></article>
+            <article><span class="stat-icon">Rating</span><strong>4.8</strong><small>average feedback</small></article>
+            <article><span class="stat-icon">Earnings</span><strong>₹12,640</strong><small>this month</small></article>
+        </section>
+        <section class="dashboard-grid">
+            <div class="dashboard-panel" id="catalog">
+                <div class="panel-heading"><div><p class="eyebrow"><span></span> Your harvest</p><h2>My crop catalog</h2></div><button class="dashboard-action" type="button" id="add-crop">+ Add crop</button></div>
+                <div class="farmer-crop-list" id="profile-crop-list"></div>
+            </div>
+            <aside class="dashboard-panel activity-panel">
+                <p class="eyebrow"><span></span> Recent activity</p>
+                <h2>Buyer interest</h2>
+                <div class="activity-item"><span class="activity-mark">24</span><div><strong>New orders</strong><small>Fresh orders are ready to review</small></div><b>Today</b></div>
+                <div class="activity-item"><span class="activity-mark">08</span><div><strong>Profile visits</strong><small>Buyers discovered your farm</small></div><b>Today</b></div>
+                <div class="activity-item"><span class="activity-mark">05</span><div><strong>Repeat buyers</strong><small>Customers came back this week</small></div><b>Week</b></div>
+            </aside>
+        </section>
+        <section class="dashboard-tip"><div><p class="eyebrow"><span></span> Farm note</p><h2>Keep your catalog fresh.</h2><p>Update your available crops regularly so nearby buyers always see what is ready to harvest.</p></div><span class="tip-mark">+</span></section>
+    </main>
+    <script src="js/main.js"></script>
+    <script>
+        let profile = null;
+        try { profile = JSON.parse(localStorage.getItem('fieldForkFarmerProfile') || 'null'); } catch { localStorage.removeItem('fieldForkFarmerProfile'); }
+        if (!profile || !profile.name || !Array.isArray(profile.crops) || !profile.crops.length) window.location.replace('farmer-registration.html');
+        else {
+            document.querySelector('#profile-name').textContent = profile.name;
+            document.querySelector('#profile-farm').textContent = profile.farm;
+            document.querySelector('#profile-location').textContent = profile.location;
+            document.querySelector('#profile-language').textContent = profile.language;
+            document.querySelector('#profile-avatar').textContent = profile.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+            profile.crops.forEach((crop) => {
+                const cropItem = document.createElement('div');
+                cropItem.className = 'farmer-crop-item';
+                cropItem.innerHTML = `<span class="crop-status"></span><strong>${crop}</strong><small>Available for orders</small><button type="button" aria-label="Remove ${crop}">Remove</button>`;
+                document.querySelector('#profile-crop-list').append(cropItem);
+            });
+            document.querySelector('#profile-crop-list').addEventListener('click', (event) => {
+                if (event.target.matches('button')) event.target.closest('.farmer-crop-item').remove();
+            });
+        }
+        document.querySelector('#add-crop').addEventListener('click', () => {
+            document.querySelector('#profile-crop-list').insertAdjacentHTML('beforeend', '<div class="farmer-crop-item"><span class="crop-status"></span><strong>New crop</strong><small>Available for orders</small><button type="button">Remove</button></div>');
+        });
+    </script>
+</body>
+</html>
